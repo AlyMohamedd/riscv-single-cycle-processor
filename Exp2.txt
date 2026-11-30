@@ -1,0 +1,21 @@
+//instruction values:
+
+initial begin
+mem[0]=32'b000000000000_00000_010_00001_0000011 ; //lw x1, 0(x0)
+mem[1]=32'b000000000100_00000_010_00010_0000011 ; //lw x2, 4(x0)
+mem[2]=32'b0000000_00010_00010_000_00010_0110011 ; //add x2, x2, x2
+mem[3]=32'b0_000000_00011_00100_000_1100_0_1100011; //beq x1, x2, -4
+mem[4]=32'b0000000_00010_00000_000_00100_0110011 ; //add x4, x0, x2 
+mem[5]=32'b0000000_00100_00000_010_01100_0100011; //sw x4, 12(x0) 
+end
+
+//memory values:
+
+initial begin
+mem[0]=32'd20;
+mem[1]=32'd10;
+end
+
+
+It loops until register x1 and x2 are not equal anymore, inside each loop it increase the value 
+of x2 by itself (multiply by 2), once the loop ends it saves the result in x4 and save it to the 4th memory location
